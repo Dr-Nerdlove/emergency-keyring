@@ -95,6 +95,9 @@ links or on the page before the code is entered, the QR code read back from simu
 blurred, noisy) and its printed size, long inputs on all three print templates, editing only with the NFC link,
 and that the browser makes no request to any other server.
 
+Every push and pull request is also scanned for secrets (passwords, keys, tokens) with gitleaks
+(`.github/workflows/secret-scan.yml`).
+
 **Not tested automatically:** writing NFC chips and scanning real printed tags. See `docs/samples/` for example
 print files and the test steps.
 
