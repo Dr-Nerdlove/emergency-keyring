@@ -9,7 +9,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "check": "npm run test && npm run build && npm run test:e2e"
+    "check": "npm run test && npm run build && npm run test:e2e",
+    "samples": "npm run build && MAKE_SAMPLES=1 playwright test --config playwright.config.ts tests/samples --trace off"
   },
   "dependencies": {
     "fflate": "^0.8.4",
