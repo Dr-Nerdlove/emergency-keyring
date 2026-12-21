@@ -1,0 +1,100 @@
+{
+  "note": "Fixed test links of format version 1. Printed tags must stay readable forever: never change or regenerate these links. All data is invented.",
+  "code": "H4TR-9QXM-2VKP",
+  "cases": [
+    {
+      "name": "full profile",
+      "stand": "2026-12-01",
+      "nfc": "https://dr-nerdlove.github.io/emergency-keyring/#NAQCyE7vNOPkVk4rX4T1F6al5Cu5Fh7cdnp-qe3hOUmpRbuLh-QoaqUVppXkpqXmacgGpeZnJmTk5mXk6Cn6H9xQXpyo8apis4FiSmpuXX6IVlJibWVCUmaNgqpCbrmCoa6BrwOWbWpKWX5SbmadgamAAEzbkdczLS1RwSs0sLshMzWEPyU_OKEktEtA2sVQwNlAwMjY0MlUwNDTkdspPyVfwLS0GSrL7JSZnJCUW8RogqTACAL0UjeJECXR9mSXDhk5x9tKg9ezbq6qYXnkszdNb5246uX9gpS1YbmVBPvV6qx2w0whkgcfl4-w31aNMmNTZMDkRjHa8Kz9QIYraC41NxOhBLQ-MesX_HyEJHmc5jpUn0GdGkKksh_RSLcqTo3er25rODygufZlHF-gFSsjxN3jXn5HmTJJusesmNa6o46LqMR90K_ugaVCllPAf_Ioepjr3CUG6l0MW3RjM6yr_jh3vYBn6yBnu-nYhuFYLTSXvCjx53JSQGPndAiA3-BOPeEAmg2fc6qlqAJuxcbmSjZJ-vEWIt-AykEitHEBmz1qvkqoJsnGrZPS_jfvVOkgdr_bag-vU_w",
+      "qr": "https://dr-nerdlove.github.io/emergency-keyring/#Q102ATGJ3CQWMIJMSNJNRGQRDWPU1HXHCLMMP2GV9J60GKSH2QKGI3PIDNCCOHJQLGZMEXKK9HE0BKQGWR8EN56EMQXQFMTSQ9RAEP5D65VBY9CKRYK33EXXOYU0W2XNHCHCEQTR2L7V0570K9K9RHGMCZCQ5QM40MHX0RNMMDSYBMTPWCZQVDIYILV8H5RD05RZ2FPWT2BNM58U8KNUD4XUGLN4TDZIUTJA0SFM7REYC58F7PWYHOQKDCEVULDRRH5AW3ECJSQLVLU857CTF2WSXZG02XI10KXD5RCCGTIV4O0PMVPWVYUITSPTB98Y9TD8N1XFXEJK7JX0C3AUOUEEGV5LJYEE878MQJQS7",
+      "open": [
+        "name",
+        "allergies",
+        "medications",
+        "contact1",
+        "contact2"
+      ],
+      "values": {
+        "name": "Jürgen Größe-Übermaß (erfunden)",
+        "birthDate": "1951-07-30",
+        "allergies": "Penicillin, Nüsse – Atemnot",
+        "medications": "Ramipril 5 mg 1-0-0\nMetformin 500 mg 1-0-1",
+        "diagnoses": "Herzschwäche, Diabetes Typ 2",
+        "contact1": {
+          "name": "Anna Beispiel",
+          "relation": "Tochter",
+          "phone": "+49 30 23125 111"
+        },
+        "contact2": {
+          "name": "Bodo Muster",
+          "relation": "Nachbar",
+          "phone": "030 23125 112"
+        },
+        "gp": {
+          "name": "Praxis Dr. Testfall",
+          "phone": "030 23125 113"
+        },
+        "directive": {
+          "exists": true,
+          "date": "2023-11-05",
+          "location": "Ordner im Schreibtisch"
+        },
+        "trusted": {
+          "name": "Anna Beispiel",
+          "phone": "030 23125 111"
+        },
+        "cloudLink": "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz012345/view?usp=sharing",
+        "note": "Ich höre schlecht – bitte laut sprechen. Ünïcödé ✓"
+      },
+      "qrKeys": [
+        "name",
+        "allergies",
+        "contact1",
+        "directive",
+        "trusted",
+        "cloudLink"
+      ],
+      "print": {
+        "keywords": [
+          "PENICILLIN-ALLERGIE"
+        ],
+        "printDirective": true,
+        "printPhone": false,
+        "phoneContact": 0
+      }
+    },
+    {
+      "name": "everything open, Proton link",
+      "stand": "2025-01-15",
+      "nfc": "https://dr-nerdlove.github.io/emergency-keyring/#NAQBRAMMg5uQCFlBhdWxhIFBsYWluIChlcmZ1bmRlbikKT3R0byBPZmZlbgANMDMwIDIzMTI1IDEyMAIAF0FCMTJDRDM0RUYjeFl6OTg3QWJDNjU04rHFJrb4fFNogNiy_QCDDNfgg6Bbuwg1UApvAxbzKZAnqeeZgKuyOIIFzrRlyc5r7yg5jk2XX9yQWg4",
+      "qr": "https://dr-nerdlove.github.io/emergency-keyring/#QXY66KE9CC9NJOU49X85K1RVYN0ER6WJYP6I58L8Q707MUS1OPVV3RBE92BIS70L3L8S2O30V41WZEIPNOBLY72M3OY5OBD05ECMS8MM4VHHJ2128CDF9U5XI85R307MAES",
+      "open": [
+        "name",
+        "contact1",
+        "cloudLink"
+      ],
+      "values": {
+        "name": "Paula Plain (erfunden)",
+        "contact1": {
+          "name": "Otto Offen",
+          "relation": "",
+          "phone": "030 23125 120"
+        },
+        "cloudLink": "https://drive.proton.me/urls/AB12CD34EF#xYz987AbC654"
+      },
+      "qrKeys": [
+        "name",
+        "contact1",
+        "cloudLink"
+      ],
+      "print": {
+        "keywords": [
+          "PENICILLIN-ALLERGIE"
+        ],
+        "printDirective": true,
+        "printPhone": false,
+        "phoneContact": 0
+      }
+    }
+  ]
+}

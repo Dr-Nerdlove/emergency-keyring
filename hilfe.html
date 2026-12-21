@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!--CSP-->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light" />
+    <title>Hilfe – %APP_NAME%</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!--TEST_BANNER-->
+    <header class="site-header">
+      <a class="brand" href="./">%APP_NAME%</a>
+    </header>
+    <main class="page">
+      <h1>Hilfe</h1>
+      <nav class="card toc" aria-label="Inhalt">
+        <ul>
+          <li><a href="#freigabe">Freigabelink zur Patientenverfügung erstellen</a></li>
+          <li><a href="#schutz">Was der Schutz kann und was nicht</a></li>
+          <li><a href="#basteln">Foto-Anhänger basteln</a></li>
+          <li><a href="#drucken">Richtig drucken</a></li>
+        </ul>
+      </nav>
+
+      <section class="card" id="freigabe">
+        <h2>Freigabelink zur Patientenverfügung erstellen</h2>
+        <p>Das PDF Ihrer Patientenverfügung bleibt in Ihrer eigenen Cloud. Auf dem Anhänger steht nur ein Link dorthin. Der Link muss so eingestellt sein:</p>
+        <ul>
+          <li><strong>Nur ansehen</strong> (nicht bearbeiten)</li>
+          <li><strong>Jeder mit dem Link</strong> darf die Datei öffnen, ohne Anmeldung</li>
+        </ul>
+        <p>Teilen Sie nur die eine Datei, nicht einen ganzen Ordner.</p>
+        <h3>Google Drive</h3>
+        <p>In Google Drive die PDF-Datei auswählen und „Teilen“ öffnen. Beim allgemeinen Zugriff „Jeder, der über den Link verfügt“ einstellen, als Rolle „Betrachter“ wählen und den Link kopieren. Die genauen Bezeichnungen der Menüs ändern sich gelegentlich. Die aktuelle Anleitung steht in der offiziellen Hilfe von Google:</p>
+        <p><a href="https://support.google.com/drive/answer/2494822?hl=de" rel="noopener noreferrer" target="_blank">Google-Drive-Hilfe: Dateien freigeben</a> (support.google.com)</p>
+        <h3>Proton Drive</h3>
+        <p>In Proton Drive die PDF-Datei auswählen, einen öffentlichen Link erstellen und kopieren. Wichtig: Den Link vollständig kopieren, auch den Teil nach dem Zeichen „#“. Wenn Sie ein eigenes Passwort für den Link festlegen, können Sanitäter die Datei nicht öffnen. Die aktuelle Anleitung steht in der offiziellen Hilfe von Proton:</p>
+        <p><a href="https://proton.me/support/drive-shareable-link" rel="noopener noreferrer" target="_blank">Proton-Drive-Hilfe: Link zum Teilen erstellen</a> (proton.me)</p>
+        <h3>Danach unbedingt testen</h3>
+        <p>Öffnen Sie den Link in einem privaten Browserfenster, in dem Sie nicht angemeldet sind. Nur wenn Sie dort die Patientenverfügung sehen, können auch Sanitäter sie öffnen.</p>
+      </section>
+
+      <section class="card" id="schutz">
+        <h2>Was der Schutz kann und was nicht</h2>
+        <ul class="spaced">
+          <li>Wer den Anhänger findet, hat auch den aufgedruckten Code. Der Code schützt vor heimlichem Scannen im Vorbeigehen, nicht vor dem Finder.</li>
+          <li>Ein verlorener Anhänger lässt sich nicht sperren. Nur die Freigabe des PDF können Sie in Ihrer Cloud beenden.</li>
+          <li>Zugriffe werden nicht protokolliert. Sie erfahren nicht, wer den Anhänger gescannt hat.</li>
+          <li>Sofort sichtbare Angaben können im Browserverlauf des Handys bleiben, das den Anhänger gescannt hat.</li>
+          <li>Der Link zu Ihrer Cloud kann unbemerkt ausfallen, zum Beispiel wenn die Datei verschoben oder die Freigabe geändert wird. Testen Sie ihn deshalb regelmäßig.</li>
+          <li>Das PDF ist eine Kopie und ersetzt das unterschriebene Original nicht.</li>
+          <li>Die Angaben stammen von Ihnen selbst und werden nicht ärztlich geprüft.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="basteln">
+        <h2>Foto-Anhänger basteln</h2>
+        <ol class="spaced">
+          <li>Einen durchsichtigen Acryl-Anhänger besorgen, in den man sonst ein Foto steckt, und das sichtbare Innenmaß messen. Dieses Maß beim Erstellen eintragen.</li>
+          <li>Einen flachen NFC-Sticker mit dem Chip <strong>NTAG216</strong> besorgen. Kleinere Chips (z. B. NTAG213) haben zu wenig Platz.</li>
+          <li>Den Chip zuerst beschreiben und testen, dann einbauen.</li>
+          <li>Vorder- und Rückseite drucken und an den Schnittmarken ausschneiden.</li>
+          <li>Den NFC-Sticker zwischen die beiden Papierseiten legen, die bedruckten Seiten nach außen, und alles in den Anhänger stecken.</li>
+          <li><strong>Kein Metall hinter dem Chip:</strong> Metall stört NFC. Den Anhänger nicht direkt an einem Metallteil befestigen, das auf dem Chip aufliegt.</li>
+          <li>Solche Anhänger sind meist <strong>nicht wasserdicht</strong>. Papier und Chip können bei Nässe Schaden nehmen.</li>
+          <li>Nach dem Zusammenbau den Chip mit <strong>zwei verschiedenen Handys</strong> testen, ebenso den QR-Code.</li>
+        </ol>
+      </section>
+
+      <section class="card" id="drucken">
+        <h2>Richtig drucken</h2>
+        <p>Beim Drucken „100 %“ bzw. „Tatsächliche Größe“ wählen, nicht „an Seite anpassen“. Auf jeder Druckvorlage ist eine Prüflinie: Messen Sie mit einem Lineal nach, ob sie genau 50 mm lang ist. Sonst stimmt die Größe des QR-Codes nicht, und er lässt sich eventuell nicht scannen.</p>
+        <p>Für kleine QR-Codes eine hohe Druckqualität wählen. Schwarz auf weißem Papier drucken.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a href="./">Startseite</a>
+      <a href="./erstellen.html">Anhänger erstellen</a>
+      <a href="./impressum.html">Impressum und Datenschutz</a>
+    </footer>
+  </body>
+</html>

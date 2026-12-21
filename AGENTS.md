@@ -235,9 +235,28 @@ repository belongs to someone else, these points still apply unless "Project kno
   GitHub Pages: patients create a link with their emergency data for an NFC tag (plus printed text and a
   small QR code as a fallback); paramedics open it in the browser. No backend, no accounts, no tracking.
 - **Product languages:** German only. All texts shown to users live in the HTML files and in `src/`.
-- **Build and test:** _(filled in by the feature branch)_
-- **Release:** _(filled in by the feature branch)_
-- **Repository:** public, owned by the owner. Licence AGPL-3.0 (`LICENSE`).
-- **Traps:** _(none yet)_
+- **Build and test:** Node.js 22. `npm test` (Vitest unit tests), `npm run build` (type check + Vite build),
+  `npm run test:e2e` (Playwright against the built site; in the cloud session the preinstalled Chromium works
+  with the pinned `@playwright/test` version 1.63.0 - keep that version in step with the installed browser).
+  Run all three before pushing. `npm run samples` regenerates `docs/samples/`. NFC writing and real printed
+  tags cannot be tested automatically: the owner tests them on Android and iPhone with the example files.
+- **Release:** the site is published by `.github/workflows/pages.yml` on every push to `main` (after the tests
+  pass). GitHub Pages must be set to "Source: GitHub Actions" in the repository settings (owner only). There are
+  no version tags or releases yet.
+- **Repository:** public, owned by the owner. Licence AGPL-3.0 (`LICENSE`). CI: tests, build and browser
+  tests on every pull request; publishing on `main`. No secret scan yet (offered as a choice).
+- **Format stability:** link format version 1 must stay readable forever (tags are printed).
+  `tests/fixtures/v1-links.json` holds fixed links; never regenerate them. Any format change needs a new
+  version byte. The cloud link prefix table and Drive flag tables in `src/core/cloud.ts` are part of version 1.
+- **Configuration:** the product name, `TEST_MODE` and the link base address (`LINK_BASE_URL`) live only in
+  `src/config.ts`. The base address is written on every chip: an own domain must be set up before real tags.
+- **Security rules:** data from links is untrusted - output only via text nodes (`src/ui/dom.ts`), never
+  `innerHTML`. Strict CSP (added at build time by `vite.config.ts`), no external resources, no browser storage,
+  nothing about codes, links or health data in the console.
+- **Traps:** Vite 8 refuses a second `vite preview` for the same project unless `--bypass-lock` is given.
+  Playwright element screenshots of SVG groups in print emulation capture the wrong area; tests read QR codes
+  from a clipped page screenshot at a wide viewport instead. jsQR is too weak for distorted QR photos; the tests
+  use ZXing (`zxing-wasm`) for that. The official Google and Proton help pages are not reachable from the cloud
+  session; the help page links to them instead of quoting menu names.
 - **Limits of the environment:** cloud sessions cannot push tags, cannot open repository settings (GitHub
   Pages, rulesets) and cannot test NFC or real printouts; the owner does those on a real device.

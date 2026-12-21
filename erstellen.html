@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!--CSP-->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light" />
+    <title>Anhänger erstellen – %APP_NAME%</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/editor.css" />
+    <script type="module" src="/src/pages/erstellen.ts"></script>
+    <script nomodule src="/legacy.js"></script>
+  </head>
+  <body>
+    <div class="screen">
+      <!--TEST_BANNER-->
+      <header class="site-header">
+        <a class="brand" href="./">%APP_NAME%</a>
+        <a class="header-link" href="./hilfe.html">Hilfe</a>
+      </header>
+      <main id="app" class="page page-wide">
+        <noscript>
+          <div class="card error">
+            <h2>JavaScript ist ausgeschaltet</h2>
+            <p>Der Anhänger wird direkt in Ihrem Browser erstellt. Dafür muss JavaScript eingeschaltet sein.</p>
+          </div>
+        </noscript>
+        <h1>Anhänger erstellen</h1>
+        <p class="lead">Alle Felder sind freiwillig. Bei jeder Angabe legen Sie fest, ob sie <strong>sofort sichtbar</strong> ist oder <strong>nur mit dem Code</strong>, der auf dem Anhänger steht.</p>
+        <p>Ihre Angaben bleiben in diesem Browserfenster. Nichts wird gespeichert oder verschickt. Wenn Sie die Seite schließen, sind die Eingaben weg.</p>
+        <div id="editor-root"></div>
+      </main>
+      <footer class="site-footer">
+        <a href="./hilfe.html">Hilfe</a>
+        <a href="./impressum.html">Impressum und Datenschutz</a>
+      </footer>
+    </div>
+    <div id="print-area" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "emergency-keyring",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "check": "npm run test && npm run build && npm run test:e2e",
+    "samples": "npm run build && MAKE_SAMPLES=1 playwright test --config playwright.config.ts tests/samples --trace off"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.12",
+    "jsqr": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "zxing-wasm": "^3.1.9"
+  }
+}
