@@ -60,9 +60,9 @@ export const GROUPS: GroupDef[] = [
   {
     title: 'Medizinische Angaben',
     items: [
-      { key: 'allergies', inputs: [{ field: '', label: 'Allergien', type: 'textarea', max: LIMITS.longText, placeholder: 'z. B. Penicillin' }], addressHint: true },
-      { key: 'medications', inputs: [{ field: '', label: 'Medikamente', type: 'textarea', max: LIMITS.longText, placeholder: 'Name, Stärke, wie oft' }], addressHint: true },
-      { key: 'diagnoses', inputs: [{ field: '', label: 'Diagnosen', type: 'textarea', max: LIMITS.longText }], addressHint: true },
+      { key: 'allergies', inputs: [{ field: '', label: 'Allergien', type: 'textarea', max: LIMITS.longText, placeholder: 'z. B. Penicillin' }] },
+      { key: 'medications', inputs: [{ field: '', label: 'Medikamente', type: 'textarea', max: LIMITS.longText, placeholder: 'Name, Stärke, wie oft' }] },
+      { key: 'diagnoses', inputs: [{ field: '', label: 'Diagnosen', type: 'textarea', max: LIMITS.longText }] },
     ],
   },
   {

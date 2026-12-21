@@ -136,6 +136,15 @@ test('the printed QR code reads back as the QR link and prints at the size shown
     const shown = await result.getByText(/QR-Code auf dieser Vorlage/).innerText();
     const shownMm = parseFloat(/: ([\d,]+) mm breit/.exec(shown)![1].replace(',', '.'));
 
+    // The SVG file has the original size in millimetres too.
+    const [download] = await Promise.all([page.waitForEvent('download'), result.getByRole('button', { name: 'Als SVG herunterladen' }).click()]);
+    const svgText = readFileSync(await download.path(), 'utf8');
+    expect(svgText).toContain('width="190mm"');
+    expect(svgText).toContain('height="277mm"');
+    expect(svgText).toContain('viewBox="0 0 190 277"');
+    const svgQrMm = Number(/data-width-mm="([\d.]+)"/.exec(svgText)![1]);
+    expect(Math.abs(svgQrMm - shownMm)).toBeLessThan(0.051);
+
     const printed = await printedQr(page);
     const qrLink = printed.link;
     expect(qrLink).toMatch(/^http:\/\/localhost:4173\/#Q[0-9A-Z]+$/);

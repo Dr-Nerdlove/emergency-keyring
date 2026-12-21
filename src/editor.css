@@ -108,3 +108,18 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
   .backup-link { font-family: 'Courier New', monospace; font-size: 9pt; word-break: break-all; }
   .backup-qr { margin: 4mm 0; }
 }
+
+.mini-status {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: block; padding: 0.6rem 1rem; min-height: 2.8rem;
+  background: var(--ok-line); color: #fff; font-weight: 700; text-align: center; text-decoration: none;
+  border-top: 2px solid #fff;
+}
+.mini-status:hover { color: #fff; }
+.mini-status-bad { background: var(--error-line); }
+.mini-status:empty { display: none; }
+.screen { padding-bottom: 3.2rem; }
+@media (min-width: 64rem) {
+  .mini-status { display: none; }
+  .screen { padding-bottom: 0; }
+}

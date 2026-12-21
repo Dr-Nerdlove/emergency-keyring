@@ -29,6 +29,22 @@ describe('cloud link shortening', () => {
     expect(cloudLinkSize(urls[0])).toBe(28);
     expect(cloudLinkSize(urls[0])).toBeLessThan(urls[0].length / 2);
   });
+  it('keeps the stored bytes of format version 1 (printed tags must stay readable)', () => {
+    const hex = (u: string) => {
+      const w = new Writer();
+      writeCloudLink(w, u);
+      return Array.from(w.finish(), (b) => b.toString(16).padStart(2, '0')).join('');
+    };
+    const id = 'AAAAAAAAAA_-';
+    expect(hex(`https://drive.google.com/file/d/${id}/view?usp=sharing`)).toBe('01040c' + '000000000000000ffe');
+    expect(hex(`https://drive.google.com/file/d/${id}/preview?usp=drive_link`)).toBe('01090c' + '000000000000000ffe');
+    expect(hex(`https://drive.google.com/file/d/${id}/edit?usp=share_link`)).toBe('010e0c' + '000000000000000ffe');
+    expect(hex(`https://drive.google.com/file/d/${id}`)).toBe('01030c' + '000000000000000ffe');
+    expect(hex('https://drive.proton.me/urls/AB#c')).toBe('020004' + '4142' + '2363');
+    expect(hex('https://onedrive.live.com/x')).toBe('02040178');
+    expect(hex('https://a.de/')).toBe('000d' + Array.from(new TextEncoder().encode('https://a.de/'), (b) => b.toString(16).padStart(2, '0')).join(''));
+  });
+
   it('round-trips random Drive ids of all lengths', () => {
     for (let len = 10; len <= 100; len++) {
       const b = new Uint8Array(len);

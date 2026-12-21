@@ -196,6 +196,8 @@ function buildPage(): void {
   root.appendChild(h('div', { class: 'editor-grid' }, h('div', { class: 'col-form', id: 'form-col' }, buildForm(), printPanel(), templatePanel()), sidePanel()));
   root.appendChild(createPanel());
   root.appendChild(h('div', { id: 'results' }));
+  // Small bar at the bottom of phone screens, so the size check is visible while filling in the form.
+  root.appendChild(h('a', { class: 'mini-status', id: 'mini-status', href: '#status-title' }));
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -338,6 +340,10 @@ async function update(): Promise<void> {
   const missing = ITEM_KEYS.filter((k) => filledItems(p.values)[k] !== undefined && !p.qr[k]);
   if (missing.length) box.appendChild(h('p', { class: 'help' }, 'Im QR-Code fehlen Angaben. Wer ihn scannt, sieht den Hinweis „Weitere Angaben sind auf dem NFC-Chip gespeichert“.'));
   byId<HTMLButtonElement>('btn-create').disabled = !report.nfcOk;
+  const qrOk = tid === 'round' || (t.qr !== null && !qrProblems.length);
+  const mini = byId('mini-status');
+  mini.textContent = `NFC: ${report.nfcChars}/${NFC_MAX_LINK_CHARS} ${report.nfcOk ? '✓' : '– zu lang'} · ` + (tid === 'round' ? 'ohne QR-Code' : t.qr ? `QR: ${fmt(t.qr.widthMm)} mm ${qrOk ? '✓' : ''}` : 'QR passt nicht');
+  mini.classList.toggle('mini-status-bad', !report.nfcOk || !qrOk);
 }
 
 function renderPreview(p: Profile): void {
