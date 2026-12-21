@@ -48,13 +48,19 @@ async function printedQr(page: Page): Promise<{ link: string; widthMm: number; l
   // Read the QR code as the browser draws it (wide window, so the preview is large enough to photograph).
   const size = page.viewportSize()!;
   await page.setViewportSize({ width: 1400, height: 1000 });
+  // The sticky header could cover the code: take it out of the flow and centre the code before each try.
+  await page.locator('.site-header').evaluate((el) => ((el as HTMLElement).style.position = 'static'));
   const qrRect = page.locator('#template-result g.qr rect').first();
-  await qrRect.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(200);
-  const b = (await qrRect.boundingBox())!;
-  const pad = 12;
-  const png = await page.screenshot({ clip: { x: b.x - pad, y: b.y - pad, width: b.width + 2 * pad, height: b.height + 2 * pad }, scale: 'device' });
-  const decoded = await readBarcodes(new Uint8Array(png), { formats: ['QRCode'], tryHarder: true });
+  let decoded: Awaited<ReturnType<typeof readBarcodes>> = [];
+  for (let attempt = 0; attempt < 3 && !decoded.length; attempt++) {
+    await qrRect.evaluate((el) => el.scrollIntoView({ block: 'center', inline: 'center' }));
+    await page.waitForTimeout(300);
+    const b = (await qrRect.boundingBox())!;
+    const pad = 16;
+    const png = await page.screenshot({ clip: { x: b.x - pad, y: b.y - pad, width: b.width + 2 * pad, height: b.height + 2 * pad }, scale: 'device' });
+    decoded = await readBarcodes(new Uint8Array(png), { formats: ['QRCode'], tryHarder: true });
+  }
+  await page.locator('.site-header').evaluate((el) => ((el as HTMLElement).style.position = ''));
   await page.setViewportSize(size);
   // Measure the print view.
   await page.locator('#template-result').getByRole('button', { name: 'Druckansicht in Originalgröße' }).click();
