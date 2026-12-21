@@ -50,12 +50,22 @@ See `src/core/record.ts`, `src/core/codec.ts` and `src/core/cloud.ts`.
 **Printed tags must stay readable forever.** A changed format gets a new version number; version 1 stays
 readable. `tests/fixtures/v1-links.json` holds fixed version 1 links that the tests must always open.
 
-## Before the first real tag: own domain
+## The address on the tags
 
-The address is written onto every chip and QR code and can never be changed afterwards. Before making the
-first real tag, set up an own domain for GitHub Pages and put it into `LINK_BASE_URL` in `src/config.ts` (the
-only place). The site works both under `https://<name>.github.io/<repo>/` and under an own domain, because
-all paths are relative.
+The links on all tags point to `https://dr-nerdlove.github.io/emergency-keyring/` (`LINK_BASE_URL` in
+`src/config.ts`, the only place). This address is written onto every chip and QR code and can never be changed
+afterwards. The project deliberately stays on this GitHub address instead of an own domain: it costs nothing,
+cannot expire and cannot be bought by someone else.
+
+**It depends on the account and repository names, so for printed tags to keep working:**
+
+- never rename the GitHub account `Dr-Nerdlove` or the repository `emergency-keyring`,
+- never delete the repository, make it private or switch GitHub Pages off,
+- never change `LINK_BASE_URL`.
+
+The site itself also works under an own domain (all paths are relative). If an own domain is ever wanted,
+check first that the old address still opens existing tags, and keep a domain renewed for many years: an
+expired domain could be bought by someone else, and every tag would then point to their site.
 
 The working title "Notfall-Anhänger" and the test mode (`TEST_MODE`) are also set in `src/config.ts`.
 
@@ -64,7 +74,6 @@ The working title "Notfall-Anhänger" and the test mode (`TEST_MODE`) are also s
 1. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Every push to `main` runs `.github/workflows/pages.yml`: unit tests, build, browser tests, then publishing.
    Pull requests run the tests and the build only.
-3. Own domain: **Settings → Pages → Custom domain**, then change `LINK_BASE_URL`.
 
 ## Development
 

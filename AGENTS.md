@@ -249,7 +249,9 @@ repository belongs to someone else, these points still apply unless "Project kno
   `tests/fixtures/v1-links.json` holds fixed links; never regenerate them. Any format change needs a new
   version byte. The cloud link prefix table and Drive flag tables in `src/core/cloud.ts` are part of version 1.
 - **Configuration:** the product name, `TEST_MODE` and the link base address (`LINK_BASE_URL`) live only in
-  `src/config.ts`. The base address is written on every chip: an own domain must be set up before real tags.
+  `src/config.ts`. The base address is written on every chip. Decision (owner): stay on
+  `https://dr-nerdlove.github.io/emergency-keyring/`, no own domain. Never rename the account or repository,
+  never change `LINK_BASE_URL`, never switch Pages off - printed tags would stop working.
 - **Security rules:** data from links is untrusted - output only via text nodes (`src/ui/dom.ts`), never
   `innerHTML`. Strict CSP (added at build time by `vite.config.ts`), no external resources, no browser storage,
   nothing about codes, links or health data in the console.
