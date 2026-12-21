@@ -8,7 +8,8 @@ export const TEST_MODE = true;
 
 /**
  * Base address that generated links point to. It is written onto every NFC chip and QR code and can
- * never be changed for tags already made, so set up an own domain before making the first real tag.
+ * never be changed for tags already made. The project stays on this GitHub address (no own domain): never
+ * rename the account or the repository and never change this value, or printed tags stop working.
  * Must start with https:// and end with a slash.
  */
 export const LINK_BASE_URL = 'https://dr-nerdlove.github.io/emergency-keyring/';
