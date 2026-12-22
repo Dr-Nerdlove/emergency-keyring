@@ -1,21 +1,35 @@
-/* Calm, high-contrast, mobile-first. Contrast ratios meet WCAG AA. No external resources. */
+/* Calm, high-contrast, mobile-first. Contrast ratios meet WCAG AA in the light and the dark design (checked by a test). No external resources. */
 
 :root {
+  color-scheme: light dark;
   --text: #161a1d;
   --muted: #4a535b;
   --bg: #f3f5f7;
   --card: #ffffff;
   --line: #c9d0d6;
+  /* Accent for text and borders; "fill" colours are backgrounds that carry the light "on-fill" text. */
   --primary: #0b4a7d;
-  --primary-dark: #083759;
+  --primary-strong: #083759;
+  --fill: #0b4a7d;
+  --fill-hover: #083759;
+  --on-fill: #ffffff;
+  --control: #ffffff;
+  --control-line: #6b757e;
+  --tint: #e8f0f7;
+  --track: #e3e7ea;
   --focus: #f2b300;
   --warn-bg: #fff4e0;
   --warn-line: #a65c00;
   --warn-text: #5c3300;
   --error-bg: #fdecec;
   --error-line: #a3262a;
+  --error-fill: #a3262a;
   --ok-bg: #e7f5ec;
   --ok-line: #1d6b3c;
+  --ok-fill: #1d6b3c;
+  --banner-bg: #ffd84d;
+  --banner-text: #1a1400;
+  --banner-line: #8a6d00;
   --radius: 10px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Arial, sans-serif;
   font-size: 112.5%;
@@ -24,12 +38,42 @@
   background: var(--bg);
 }
 
+/* Dark design, follows the setting of the device. Only on screens: printing always uses the light colours. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --text: #eceff2;
+    --muted: #b4bec7;
+    --bg: #0f1316;
+    --card: #1a2025;
+    --line: #3d4850;
+    --primary: #8fc6f4;
+    --primary-strong: #c4e1fb;
+    --fill: #14558a;
+    --fill-hover: #1c68a5;
+    --control: #12171b;
+    --control-line: #8b97a2;
+    --tint: #1e3245;
+    --track: #39444c;
+    --focus: #ffc93c;
+    --warn-bg: #3a2a0d;
+    --warn-line: #f0a63a;
+    --warn-text: #ffdca3;
+    --error-bg: #3a1819;
+    --error-line: #ff9d9d;
+    --ok-bg: #12321f;
+    --ok-line: #74d49a;
+    --banner-bg: #4a3900;
+    --banner-text: #ffe68f;
+    --banner-line: #c79c00;
+  }
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none !important; }
 
 a { color: var(--primary); text-underline-offset: 0.15em; }
-a:hover { color: var(--primary-dark); }
+a:hover { color: var(--primary-strong); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 0.6rem; }
@@ -38,12 +82,12 @@ h3 { font-size: 1.05rem; margin: 1rem 0 0.4rem; }
 p { margin: 0 0 0.7rem; }
 
 .test-banner {
-  background: #ffd84d;
-  color: #1a1400;
+  background: var(--banner-bg);
+  color: var(--banner-text);
   font-weight: 700;
   text-align: center;
   padding: 0.5rem 1rem;
-  border-bottom: 2px solid #8a6d00;
+  border-bottom: 2px solid var(--banner-line);
 }
 
 .site-header {
@@ -52,15 +96,15 @@ p { margin: 0 0 0.7rem; }
   justify-content: space-between;
   gap: 1rem;
   padding: 0.6rem 1rem;
-  background: var(--primary);
-  color: #fff;
+  background: var(--fill);
+  color: var(--on-fill);
   position: sticky;
   top: 0;
   z-index: 10;
 }
-.brand { color: #fff; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
-.brand:hover { color: #fff; text-decoration: underline; }
-.site-header .button { background: #fff; color: var(--primary); border-color: #fff; }
+.brand { color: var(--on-fill); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+.brand:hover { color: var(--on-fill); text-decoration: underline; }
+.site-header .button { background: var(--on-fill); color: #0b4a7d; border-color: var(--on-fill); }
 
 .page { max-width: 46rem; margin: 0 auto; padding: 1rem; }
 .page-wide { max-width: 78rem; }
@@ -97,7 +141,7 @@ p { margin: 0 0 0.7rem; }
   padding: 0.6rem 1.1rem;
   border: 2px solid var(--primary);
   border-radius: 8px;
-  background: #fff;
+  background: var(--control);
   color: var(--primary);
   font: inherit;
   font-weight: 700;
@@ -105,9 +149,9 @@ p { margin: 0 0 0.7rem; }
   cursor: pointer;
   text-align: center;
 }
-.button:hover { background: #e8f0f7; color: var(--primary-dark); }
-.button-primary { background: var(--primary); color: #fff; }
-.button-primary:hover { background: var(--primary-dark); color: #fff; }
+.button:hover { background: var(--tint); color: var(--primary-strong); }
+.button-primary { background: var(--fill); color: var(--on-fill); }
+.button-primary:hover { background: var(--fill-hover); color: var(--on-fill); }
 .button-small { min-height: 2.5rem; padding: 0.3rem 0.8rem; font-size: 0.95rem; }
 .button:disabled { opacity: 0.55; cursor: not-allowed; }
 .button-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0; }
@@ -131,7 +175,7 @@ p { margin: 0 0 0.7rem; }
   font-weight: 600;
 }
 .notice {
-  background: #e8f0f7;
+  background: var(--tint);
   border-left: 5px solid var(--primary);
   padding: 0.6rem 0.8rem;
   border-radius: 6px;
@@ -186,8 +230,10 @@ p { margin: 0 0 0.7rem; }
   text-transform: uppercase;
   padding: 0.5rem 0.7rem;
   margin: 0.4rem 0 0.8rem;
-  border: 2px solid var(--muted);
+  border: 2px solid var(--control-line);
   border-radius: 8px;
+  background: var(--control);
+  color: var(--text);
 }
 .code-form .button { width: 100%; }
 .status { margin: 0.6rem 0 0; min-height: 1.5em; font-weight: 600; }
