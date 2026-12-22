@@ -263,7 +263,9 @@ repository belongs to someone else, these points still apply unless "Project kno
 - **Traps:** Vite 8 refuses a second `vite preview` for the same project unless `--bypass-lock` is given.
   Playwright element screenshots of SVG groups in print emulation capture the wrong area; tests read QR codes
   from a clipped page screenshot at a wide viewport instead. jsQR is too weak for distorted QR photos; the tests
-  use ZXing (`zxing-wasm`) for that. The official Google and Proton help pages are not reachable from the cloud
-  session; the help page links to them instead of quoting menu names.
+  use ZXing (`zxing-wasm`) for that.
+- **Help page wording:** the menu names for Google Drive and Proton Drive in `hilfe.html` were checked against the
+  official German help pages in December 2026. Check them there again before changing them, never from memory
+  (the environment must allow `support.google.com` and `proton.me`), and update the date shown on the page.
 - **Limits of the environment:** cloud sessions cannot push tags, cannot open repository settings (GitHub
   Pages, rulesets) and cannot test NFC or real printouts; the owner does those on a real device.
