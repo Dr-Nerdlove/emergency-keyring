@@ -10,12 +10,9 @@ on:
       - 'docs/**'
       - '.claude/**'
       - 'LICENSE'
+  # No paths-ignore for pull requests: main requires the "test" check, and a check that never runs would
+  # block the merge of documentation-only changes.
   pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - '.claude/**'
-      - 'LICENSE'
   workflow_dispatch:
 
 concurrency:

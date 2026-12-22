@@ -244,7 +244,10 @@ repository belongs to someone else, these points still apply unless "Project kno
   pass). GitHub Pages must be set to "Source: GitHub Actions" in the repository settings (owner only). There are
   no version tags or releases yet.
 - **Repository:** public, owned by the owner. Licence AGPL-3.0 (`LICENSE`). CI: tests, build and browser
-  tests on every pull request; publishing on `main`. Secret scan: `.github/workflows/secret-scan.yml` runs
+  tests on every pull request; publishing on `main`. `main` is protected by the ruleset "protect main branch"
+  (no deletion, no force push, check "test" must pass; the owner switches it on, a cloud session cannot), so
+  pull requests must always run "test": never add `paths-ignore` to the `pull_request` trigger of `pages.yml`,
+  and never rename the job. Secret scan: `.github/workflows/secret-scan.yml` runs
   gitleaks (pinned version, checksum checked) over the whole history on every push and pull request. To update
   gitleaks, change both `GITLEAKS_VERSION` and `GITLEAKS_SHA256` (from the release's checksums file).
 - **Format stability:** link format version 1 must stay readable forever (tags are printed).
