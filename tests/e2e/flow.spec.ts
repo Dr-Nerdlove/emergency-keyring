@@ -223,6 +223,7 @@ test('clear messages for damaged links, switched-off JavaScript and the start pa
   await expect(page.getByRole('heading', { name: 'Link beschädigt' })).toBeVisible();
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Anhänger erstellen' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Hilfe/ })).toHaveCount(1);
   await expect(page.getByText('Testversion – nur erfundene Daten eingeben')).toBeVisible();
   for (const p of ['/', '/erstellen.html', '/hilfe.html', '/impressum.html']) {
     await page.goto(p);
