@@ -1,7 +1,7 @@
 /* Editor page. */
 
-.header-link { color: #fff; font-weight: 600; }
-.header-link:hover { color: #fff; }
+.header-link { color: var(--on-fill); font-weight: 600; }
+.header-link:hover { color: var(--on-fill); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -33,9 +33,9 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
   width: 100%;
   font: inherit;
   padding: 0.55rem 0.7rem;
-  border: 2px solid #6b757e;
+  border: 2px solid var(--control-line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--control);
   color: var(--text);
   min-height: 3rem;
 }
@@ -51,8 +51,8 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
 .switch { display: inline-flex; border: 2px solid var(--primary); border-radius: 8px; padding: 0; margin: 0; overflow: hidden; }
 .switch label { position: relative; display: block; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.switch span { display: flex; align-items: center; min-height: 2.6rem; padding: 0.3rem 0.8rem; font-weight: 600; color: var(--primary); background: #fff; }
-.switch input:checked + span { background: var(--primary); color: #fff; }
+.switch span { display: flex; align-items: center; min-height: 2.6rem; padding: 0.3rem 0.8rem; font-weight: 600; color: var(--primary); background: var(--control); }
+.switch input:checked + span { background: var(--fill); color: var(--on-fill); }
 .switch input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: -3px; }
 .qr-check { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.6rem; font-weight: 600; }
 
@@ -63,16 +63,16 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
 .size-row { display: grid; grid-template-columns: auto 6.5rem; gap: 0.4rem 0.7rem; align-items: center; }
 
 .status-card .size-line { font-size: 1.05rem; margin-bottom: 0.4rem; }
-.bar { height: 0.8rem; background: #e3e7ea; border-radius: 1rem; overflow: hidden; margin-bottom: 0.8rem; border: 1px solid var(--line); }
+.bar { height: 0.8rem; background: var(--track); border-radius: 1rem; overflow: hidden; margin-bottom: 0.8rem; border: 1px solid var(--line); }
 .bar-fill { display: block; height: 100%; width: 0; background: var(--ok-line); }
 .bar-over .bar-fill { background: var(--error-line); }
 
 .tabs { display: flex; gap: 0.3rem; margin-bottom: 0.6rem; border-bottom: 2px solid var(--primary); }
 .tabs [role='tab'] {
   font: inherit; font-weight: 700; padding: 0.5rem 1rem; min-height: 2.8rem; cursor: pointer;
-  border: 2px solid var(--primary); border-bottom: 0; border-radius: 8px 8px 0 0; background: #fff; color: var(--primary);
+  border: 2px solid var(--primary); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--control); color: var(--primary);
 }
-.tabs [role='tab'][aria-selected='true'] { background: var(--primary); color: #fff; }
+.tabs [role='tab'][aria-selected='true'] { background: var(--fill); color: var(--on-fill); }
 .preview { background: var(--bg); border-radius: 8px; padding: 0.6rem; font-size: 0.9rem; }
 .preview .emergency { font-size: 1rem; }
 .preview-code { border-style: dashed; }
@@ -84,9 +84,10 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
 
 .result-head { border: 2px solid var(--ok-line); }
 .code-display { font-size: 2rem; font-weight: 800; letter-spacing: 0.06em; font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', monospace; overflow-wrap: anywhere; margin: 0.2rem 0 0.5rem; }
+/* The print sheet is paper: always white, also in the dark design. */
 .sheet-wrap { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; margin: 0.6rem 0; }
 .sheet-preview { display: block; width: 100%; height: auto; }
-.link-box { width: 100%; font-family: ui-monospace, Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.85rem; padding: 0.5rem; border: 2px solid #6b757e; border-radius: 8px; word-break: break-all; }
+.link-box { width: 100%; font-family: ui-monospace, Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.85rem; padding: 0.5rem; background: var(--control); color: var(--text); border: 2px solid var(--control-line); border-radius: 8px; word-break: break-all; }
 .help-box { background: var(--bg); border-radius: 8px; padding: 0.6rem 0.9rem; }
 .checklist { list-style: none; padding: 0; }
 .checklist label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.3rem 0; }
@@ -112,11 +113,11 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
 .mini-status {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
   display: block; padding: 0.6rem 1rem; min-height: 2.8rem;
-  background: var(--ok-line); color: #fff; font-weight: 700; text-align: center; text-decoration: none;
-  border-top: 2px solid #fff;
+  background: var(--ok-fill); color: var(--on-fill); font-weight: 700; text-align: center; text-decoration: none;
+  border-top: 2px solid var(--card);
 }
-.mini-status:hover { color: #fff; }
-.mini-status-bad { background: var(--error-line); }
+.mini-status:hover { color: var(--on-fill); }
+.mini-status-bad { background: var(--error-fill); }
 .mini-status:empty { display: none; }
 .screen { padding-bottom: 3.2rem; }
 @media (min-width: 64rem) {

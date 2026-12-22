@@ -257,6 +257,10 @@ repository belongs to someone else, these points still apply unless "Project kno
   `src/config.ts`. The base address is written on every chip. Decision (owner): stay on
   `https://dr-nerdlove.github.io/emergency-keyring/`, no own domain. Never rename the account or repository,
   never change `LINK_BASE_URL`, never switch Pages off - printed tags would stop working.
+- **Colours:** light and dark design, following the device setting (owner's decision). All colours are variables at
+  the top of `src/styles.css`, always as a light and a dark value; `--fill` colours are backgrounds for light text,
+  `--primary`, `--ok-line` and `--error-line` are for text and borders. `tests/e2e/design.spec.ts` measures the
+  contrast of all texts in both. Print sheets and QR codes stay black on white.
 - **Security rules:** data from links is untrusted - output only via text nodes (`src/ui/dom.ts`), never
   `innerHTML`. Strict CSP (added at build time by `vite.config.ts`), no external resources, no browser storage,
   nothing about codes, links or health data in the console.
