@@ -123,3 +123,9 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
   .mini-status { display: none; }
   .screen { padding-bottom: 0; }
 }
+
+.template-switch { display: flex; margin: 0.4rem 0 0.9rem; max-width: 34rem; }
+.template-switch label { flex: 1; border-left: 2px solid var(--primary); }
+.template-switch label:first-of-type { border-left: 0; }
+.template-switch span { justify-content: center; text-align: center; height: 100%; min-height: 3rem; padding: 0.3rem 0.4rem; }
+#result-photo-size { max-width: 22rem; margin-bottom: 0.9rem; }

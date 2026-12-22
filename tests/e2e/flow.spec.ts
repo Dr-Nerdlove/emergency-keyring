@@ -330,3 +330,50 @@ test('markup in the data is shown as plain text, never interpreted', async ({ pa
   await expect(view.locator('.evil')).toHaveCount(0);
   await expect(page.locator('.evil')).toHaveCount(0);
 });
+
+test('after creating, all print templates can be switched back and forth without changing the tag', async ({ page }) => {
+  watchRequests(page.context());
+  const { code, link } = await createExample(page);
+  const choice = page.getByRole('group', { name: 'Druckvorlage wählen' });
+  const result = page.locator('#template-result');
+  await expect(choice.getByRole('radio')).toHaveCount(3);
+  await expect(choice.getByRole('radio', { name: 'Foto-Anhänger' })).toBeChecked();
+  for (const [name, id, title] of [
+    ['Karte', 'card', 'Karte 85,6'],
+    ['Foto-Anhänger', 'photo', 'Foto-Anhänger zum Selbstbefüllen'],
+    ['Rund, 30 mm', 'round', '30 mm rund'],
+    ['Foto-Anhänger', 'photo', 'Foto-Anhänger zum Selbstbefüllen'],
+  ]) {
+    await choice.getByRole('radio', { name }).check();
+    await expect(result.locator('h3')).toContainText(title);
+    await expect(page.locator(`input[name="template"][value="${id}"]`)).toBeChecked();
+    // Same tag: neither the code nor the link changed.
+    expect((await page.locator('#code-display').innerText()).trim()).toBe(code);
+    expect(await page.locator('#nfc-link').inputValue()).toBe(link);
+    await expect(page.locator('#result-photo-size')).toBeVisible({ visible: id === 'photo' });
+  }
+  // With the arrow keys: the focus stays on the choice.
+  await choice.getByRole('radio', { name: 'Foto-Anhänger' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(choice.getByRole('radio', { name: 'Rund, 30 mm' })).toBeFocused();
+  await expect(result.locator('h3')).toContainText('30 mm rund');
+  // The choice in the form above changes the result too.
+  await page.locator('input[name="template"][value="photo"]').check();
+  await expect(choice.getByRole('radio', { name: 'Foto-Anhänger' })).toBeChecked();
+  // The size can be changed here as well, in step with the form.
+  await page.locator('#result-photo-w').fill('40');
+  await expect(result.locator('h3')).toContainText('40,0 × 50,0 mm');
+  await expect(page.locator('#photo-w')).toHaveValue('40');
+  expect(await page.locator('#nfc-link').inputValue()).toBe(link);
+});
+
+test('a jump mark in the address is not mistaken for a tag link', async ({ page }) => {
+  watchRequests(page.context());
+  await page.goto('/erstellen.html#status-title');
+  await expect(page.locator('#btn-create')).toBeVisible();
+  await expect(page.locator('#edit-link')).toHaveValue('');
+  await expect(page.locator('#edit-panel')).not.toHaveAttribute('open', '');
+  await page.goto('/#x'); // leave the page, so that the next address is loaded anew
+  await page.goto('/erstellen.html#NABC');
+  await expect(page.locator('#edit-link')).toHaveValue(/#NABC$/);
+});

@@ -473,17 +473,61 @@ function backupSheet(c: Created): HTMLElement {
   );
 }
 
-function templateSection(c: Created): HTMLElement {
+const SHORT_TITLES: Record<TemplateId, string> = { photo: 'Foto-Anhänger', round: 'Rund, 30 mm', card: 'Karte' };
+
+function selectTemplate(id: TemplateId): void {
+  document.querySelector<HTMLInputElement>(`input[name="template"][value="${id}"]`)!.checked = true;
+  onTemplateChange();
+}
+
+/**
+ * Print section of the result: the choice of template stays in place (keyboard focus is kept), only the part
+ * below it is drawn again. The choice and the size are the same as in the form above; both stay in step.
+ */
+function printSection(c: Created): HTMLElement {
+  const option = (id: TemplateId) =>
+    h('label', null, h('input', { type: 'radio', name: 'result-template', value: id, checked: templateId() === id }), h('span', null, SHORT_TITLES[id]));
+  const size = (id: string, label: string, from: string, min: number, max: number) => [
+    h('label', { for: id }, label),
+    h('input', { id, type: 'number', min: String(min), max: String(max), step: '0.5', value: inputEl(from).value, inputmode: 'decimal' }),
+  ];
+  const section = h(
+    'section',
+    { class: 'card' },
+    h('h2', null, 'Druckvorlage'),
+    h('p', { class: 'help' }, 'Sie können jederzeit wechseln und auch mehrere Vorlagen drucken. Code und Links bleiben gleich.'),
+    h('fieldset', { class: 'switch template-switch' }, h('legend', { class: 'sr-only' }, 'Druckvorlage wählen'), option('photo'), option('round'), option('card')),
+    h(
+      'div',
+      { id: 'result-photo-size', class: 'size-row', hidden: templateId() !== 'photo' },
+      size('result-photo-w', 'Innenmaß Breite (mm)', 'photo-w', PHOTO_MIN.w, PHOTO_MAX.w),
+      size('result-photo-h', 'Innenmaß Höhe (mm)', 'photo-h', PHOTO_MIN.h, PHOTO_MAX.h),
+    ),
+    templateContent(c),
+  );
+  section.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'result-template') selectTemplate(t.value as TemplateId);
+  });
+  section.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.id !== 'result-photo-w' && t.id !== 'result-photo-h') return;
+    inputEl(t.id.replace('result-', '')).value = t.value;
+    onTemplateChange();
+  });
+  return section;
+}
+
+function templateContent(c: Created): HTMLElement {
   const tid = templateId();
   const layout = layoutTemplate(tid, printContent(c.profile, formatCode(c.code), c.qrMatrix), templateOptions());
   const sheet = renderSheet(document, layout);
   sheet.classList.add('sheet-preview');
   const blocked = layout.errors.length > 0;
   const section = h(
-    'section',
-    { class: 'card', id: 'template-result' },
-    h('h2', null, 'Druckvorlage: ', layout.title),
-    h('p', { class: 'help' }, 'Die Druckvorlage können Sie oben unter „Druckvorlage“ wechseln, ohne den Anhänger neu zu erstellen.'),
+    'div',
+    { id: 'template-result' },
+    h('h3', null, layout.title),
     layout.errors.map((e) => h('p', { class: 'warn template-error' }, e)),
     layout.warnings.map((w) => h('p', { class: 'warn' }, w)),
     layout.qr ? h('p', null, `QR-Code auf dieser Vorlage: ${fmt(layout.qr.widthMm)} mm breit, ${fmt(layout.qr.moduleMm, 2)} mm je Modul.`) : null,
@@ -493,16 +537,11 @@ function templateSection(c: Created): HTMLElement {
       { class: 'button-row' },
       h('button', { type: 'button', class: 'button button-primary', id: 'btn-print', disabled: blocked }, 'Druckansicht in Originalgröße'),
       h('button', { type: 'button', class: 'button', id: 'btn-svg', disabled: blocked }, 'Als SVG herunterladen'),
-      tid !== 'card' ? h('button', { type: 'button', class: 'button', id: 'btn-to-card' }, 'Karte als Reserve anzeigen') : null,
     ),
     h('p', { class: 'help' }, 'Beim Drucken „100 %“ bzw. „Tatsächliche Größe“ wählen, nicht „an Seite anpassen“. Danach die 50-mm-Prüflinie mit einem Lineal nachmessen.'),
   );
   section.querySelector('#btn-print')?.addEventListener('click', () => printNow(renderSheet(document, layout), 'sheet'));
   section.querySelector('#btn-svg')?.addEventListener('click', () => download(`anhaenger-${tid}.svg`, 'image/svg+xml', svgToString(renderSheet(document, layout))));
-  section.querySelector('#btn-to-card')?.addEventListener('click', () => {
-    (document.querySelector('input[name="template"][value="card"]') as HTMLInputElement).checked = true;
-    onTemplateChange();
-  });
   return section;
 }
 
@@ -580,7 +619,7 @@ function renderResults(): void {
       h('p', { class: 'help' }, 'Der Code steht nicht im Link und nicht im QR-Code. Er wird nur aufgedruckt.'),
     ),
   );
-  r.appendChild(templateSection(c));
+  r.appendChild(printSection(c));
   r.appendChild(nfcSection(c));
   const backup = h(
     'section',
@@ -613,8 +652,11 @@ function renderResults(): void {
 function onTemplateChange(): void {
   scheduleUpdate(false);
   if (created) {
-    const old = document.getElementById('template-result');
-    old?.replaceWith(templateSection(created));
+    const tid = templateId();
+    document.querySelector<HTMLInputElement>(`input[name="result-template"][value="${tid}"]`)!.checked = true;
+    byId('result-photo-size').hidden = tid !== 'photo';
+    for (const id of ['photo-w', 'photo-h']) inputEl('result-' + id).value = inputEl(id).value;
+    byId('template-result').replaceWith(templateContent(created));
   }
 }
 
@@ -707,7 +749,7 @@ function init(): void {
   wire();
   // Opened with a NFC link ("Für den Besitzer: diesen Anhänger bearbeiten"): put it into the edit panel and
   // remove it from the address bar.
-  if (location.hash.length > 1) {
+  if (/^#[NQq]/.test(location.hash)) {
     byId<HTMLTextAreaElement>('edit-link').value = location.href;
     (byId('edit-panel') as HTMLDetailsElement).open = true;
     history.replaceState(null, '', location.pathname + location.search);
