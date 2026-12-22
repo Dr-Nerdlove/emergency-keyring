@@ -102,4 +102,30 @@ describe('print templates', () => {
     expect(t.errors).toEqual([]);
     expect(t.warnings.join(' ')).toContain('Karte');
   });
+
+  it('warns about print quality when the QR code has to be shrunk', async () => {
+    const qr = await qrMatrix(false);
+    const c: PrintContent = { code: 'K7Q2-M9XV-4HRT', keywords: [], printDirective: false, phone: '', qr };
+    const t = layoutTemplate('photo', c, { photoW: (qr.size + 8) * 0.36 + 1.6, photoH: 90 });
+    expect(t.errors).toEqual([]);
+    expect(t.qr!.moduleMm).toBeGreaterThanOrEqual(MODULE_MM_MIN);
+    expect(t.qr!.moduleMm).toBeLessThan(MODULE_MM_STANDARD);
+    expect(t.warnings.join(' ')).toContain('hoher Druckqualität');
+  });
+
+  it('reports a QR code that is too big for the card instead of shrinking it', () => {
+    const t = layoutTemplate('card', { code: 'K7Q2-M9XV-4HRT', keywords: [], printDirective: false, phone: '', qr: qrForQrLink(BASE + '#Q' + 'A1'.repeat(900)) });
+    expect(t.qr).toBeNull();
+    expect(t.back.shapes.some((s) => s.t === 'qr')).toBe(false);
+    expect(t.errors.join(' ')).toContain('passt nicht auf die Karte');
+  });
+
+  it('phone numbers of every length stay inside the round tag or are reported', () => {
+    for (let n = 3; n <= 40; n++) {
+      const t = layoutTemplate('round', { code: 'K7Q2-M9XV-4HRT', keywords: [], printDirective: false, phone: '8'.repeat(n), qr: null });
+      check(t);
+      const printed = t.back.shapes.some((s) => s.t === 'text' && s.text === '8'.repeat(n));
+      expect(printed, `${n} digits`).toBe(t.errors.length === 0);
+    }
+  });
 });

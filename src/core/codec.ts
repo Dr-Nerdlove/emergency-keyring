@@ -89,8 +89,11 @@ export function writeItem<K extends ItemKey>(w: Writer, key: K, value: ItemValue
   }
 }
 
+/** The form limits count characters; one character (UTF-16 unit) takes at most 3 bytes in UTF-8. */
+const bytesFor = (chars: number) => chars * 3;
+
 function readItem(r: Reader, key: ItemKey): ItemValues[ItemKey] {
-  const s = LIMITS.shortText;
+  const s = bytesFor(LIMITS.shortText);
   switch (key) {
     case 'name':
       return r.str(s);
@@ -98,20 +101,20 @@ function readItem(r: Reader, key: ItemKey): ItemValues[ItemKey] {
     case 'medications':
     case 'diagnoses':
     case 'note':
-      return r.str(LIMITS.longText);
+      return r.str(bytesFor(LIMITS.longText));
     case 'birthDate':
       return readDate(r);
     case 'contact1':
     case 'contact2':
     case 'contact3':
-      return { name: r.str(s), relation: r.str(s), phone: r.str(LIMITS.phone) };
+      return { name: r.str(s), relation: r.str(s), phone: r.str(bytesFor(LIMITS.phone)) };
     case 'gp':
     case 'trusted':
-      return { name: r.str(s), phone: r.str(LIMITS.phone) };
+      return { name: r.str(s), phone: r.str(bytesFor(LIMITS.phone)) };
     case 'directive': {
       const e = r.byte();
       if (e > 1) throw new FormatError('bad directive flag');
-      return { exists: e === 1, date: readOptDate(r), location: r.str(LIMITS.longText) };
+      return { exists: e === 1, date: readOptDate(r), location: r.str(bytesFor(LIMITS.longText)) };
     }
     case 'cloudLink':
       return readCloudLink(r);
@@ -137,7 +140,7 @@ function readSettings(r: Reader): Settings {
   const n = r.byte();
   if (n > LIMITS.keywords) throw new FormatError('too many keywords');
   const keywords: string[] = [];
-  for (let i = 0; i < n; i++) keywords.push(r.str(LIMITS.keyword * 4));
+  for (let i = 0; i < n; i++) keywords.push(r.str(bytesFor(LIMITS.keyword)));
   const print: PrintSettings = {
     keywords,
     printDirective: (flags & 1) !== 0,

@@ -25,6 +25,8 @@ describe('code', () => {
       seen.add(c);
     }
     expect(seen.size).toBe(200);
+    // Every character of the alphabet is used (2400 random characters), so no strength is lost.
+    expect(new Set([...seen].join('')).size).toBe(32);
     expect(CODE_ALPHABET).toHaveLength(32);
   });
 });

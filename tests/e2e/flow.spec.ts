@@ -10,8 +10,10 @@ const PROTECTED = ['Herzschrittmacher', 'Bluthochdruck', 'Praxis Dr. Testfall', 
 const OPEN = ['Erika Beispiel (erfunden)', 'Penicillin', 'Ramipril', 'Jonas Beispiel', 'Mira Muster'];
 
 const foreign: string[] = [];
+const consoleOutput: string[] = [];
 
 function watchRequests(ctx: BrowserContext) {
+  ctx.on('console', (m) => consoleOutput.push(m.text()));
   ctx.on('request', (r) => {
     const u = r.url();
     if (!u.startsWith(ORIGIN) && !u.startsWith('data:') && !u.startsWith('blob:')) foreign.push(u);
@@ -26,6 +28,8 @@ test.beforeAll(async () => {
 test.afterAll(() => {
   // No request may go to another server, in any test.
   expect(foreign).toEqual([]);
+  // Nothing may be written to the console: it could contain codes, links or health data.
+  expect(consoleOutput).toEqual([]);
 });
 
 async function createExample(page: Page) {
@@ -79,6 +83,10 @@ async function printedQr(page: Page): Promise<{ link: string; widthMm: number; l
   return { link: decoded[0]?.text ?? '', widthMm: mm(qrBox.width), lineMm: mm(lineBox.width), moduleMm };
 }
 
+async function expectNothingStored(page: Page) {
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie])).toEqual([0, 0, '']);
+}
+
 async function pageContent(page: Page) {
   return (await page.content()) + (await page.locator('body').innerText());
 }
@@ -119,6 +127,9 @@ test('create, open the link, see only open data, then all with the code', async 
   await expect(directive).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(directive).toHaveAttribute('href', /^https:\/\/drive\.google\.com\/file\/d\/1BeispielNurErfunden/);
   await expect(view.getByText('Ziel-Webseite: drive.google.com')).toBeVisible();
+
+  await expectNothingStored(page);
+  await expectNothingStored(view);
 
   // Reloading keeps the data; "Ansicht beenden" clears the page and the address.
   await view.reload();
@@ -261,4 +272,61 @@ test('long inputs: every printed text stays inside its piece in the real browser
     const errors = await page.locator('#template-result .template-error').count();
     if (errors > 0) await expect(page.locator('#btn-print')).toBeDisabled();
   }
+});
+
+test('form: safe defaults, warnings, preview and the chip limit', async ({ page }) => {
+  watchRequests(page.context());
+  await page.goto('/erstellen.html');
+  // Everything starts as "Nur mit Code".
+  expect(await page.locator('input[name^="vis-"][value="code"]:checked').count()).toBe(13);
+  expect(await page.locator('input[name^="vis-"][value="open"]:checked').count()).toBe(0);
+
+  // Showing the cloud link at once gives a warning, but is allowed.
+  await page.locator('#f-cloudLink').fill('https://example.org/x.pdf');
+  await expect(page.locator('#cloud-open-warn')).toBeHidden();
+  await page.locator('input[name="vis-cloudLink"][value="open"]').check();
+  await expect(page.locator('#cloud-open-warn')).toBeVisible();
+  await expect(page.locator('#btn-create')).toBeEnabled();
+
+  // A postal address gives a warning.
+  await page.locator('#f-note').fill('Bitte laut sprechen');
+  await expect(page.locator('#addr-note')).toBeHidden();
+  await page.locator('#f-note').fill('Schlüssel in der Musterstraße 12');
+  await expect(page.locator('#addr-note')).toBeVisible();
+  await page.locator('#f-directive-location').fill('12345 Musterstadt');
+  await expect(page.locator('#addr-directive')).toBeVisible();
+
+  // The preview shows protected entries only on the tab "Mit Code".
+  await expect(page.locator('#preview')).toContainText('Weitere Angaben sind geschützt');
+  await expect(page.locator('#preview')).not.toContainText('Musterstraße');
+  await page.getByRole('tab', { name: 'Mit Code' }).click();
+  await expect(page.locator('#preview')).toContainText('Musterstraße');
+
+  // Too much for the chip: creating is blocked and the biggest entry is named.
+let seed = 7;
+  const random = Array.from({ length: 950 }, () => ((seed = (seed * 48271) % 2147483647) % 36).toString(36)).join('');
+  await page.locator('#f-medications').fill(random + random.toUpperCase().slice(0, 40));
+  await page.locator('#f-diagnoses').fill(random.split('').reverse().join('').slice(0, 400));
+  await expect(page.locator('#nfc-over')).toContainText('Medikamente');
+  await expect(page.locator('#btn-create')).toBeDisabled();
+});
+
+test('markup in the data is shown as plain text, never interpreted', async ({ page, context }) => {
+  watchRequests(context);
+  const evil = '<b class="evil">fett</b><img class="evil" src="x">';
+  await page.goto('/erstellen.html');
+  for (const id of ['name', 'allergies', 'note', 'contact1-name', 'directive-location']) await page.locator(`#f-${id}`).fill(evil);
+  await page.locator('input[name="vis-name"][value="open"]').check();
+  await page.getByRole('button', { name: 'Anhänger erstellen' }).click();
+  await expect(page.locator('#code-display')).toBeVisible({ timeout: 30000 });
+  const code = await page.locator('#code-display').innerText();
+  const view = await context.newPage();
+  await view.goto(await page.locator('#nfc-link').inputValue());
+  await view.getByLabel('Code vom Anhänger eingeben').fill(code);
+  await view.getByRole('button', { name: 'Geschützte Angaben anzeigen' }).click();
+  await expect(view.locator('.unlocked')).toBeVisible({ timeout: 20000 });
+  await expect(view.locator('.person-name')).toHaveText(evil);
+  await expect(view.locator('.note .text-block')).toHaveText(evil);
+  await expect(view.locator('.evil')).toHaveCount(0);
+  await expect(page.locator('.evil')).toHaveCount(0);
 });
