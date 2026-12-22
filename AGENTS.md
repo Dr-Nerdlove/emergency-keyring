@@ -244,7 +244,9 @@ repository belongs to someone else, these points still apply unless "Project kno
   pass). GitHub Pages must be set to "Source: GitHub Actions" in the repository settings (owner only). There are
   no version tags or releases yet.
 - **Repository:** public, owned by the owner. Licence AGPL-3.0 (`LICENSE`). CI: tests, build and browser
-  tests on every pull request; publishing on `main`. No secret scan yet (offered as a choice).
+  tests on every pull request; publishing on `main`. Secret scan: `.github/workflows/secret-scan.yml` runs
+  gitleaks (pinned version, checksum checked) over the whole history on every push and pull request. To update
+  gitleaks, change both `GITLEAKS_VERSION` and `GITLEAKS_SHA256` (from the release's checksums file).
 - **Format stability:** link format version 1 must stay readable forever (tags are printed).
   `tests/fixtures/v1-links.json` holds fixed links; never regenerate them. Any format change needs a new
   version byte. The cloud link prefix table and Drive flag tables in `src/core/cloud.ts` are part of version 1.
