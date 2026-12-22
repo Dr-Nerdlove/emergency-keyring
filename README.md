@@ -91,7 +91,8 @@ npm run samples      # example print files in docs/samples/
 
 Tests cover: round trip with umlauts, wrong code, changed open part, damaged links, code normalisation,
 cloud link shortening, space limits, the fixed version 1 links, protected entries not readable anywhere in the
-links or on the page before the code is entered, the QR code read back from simulated phone photos (tilted,
+links or on the page before the code is entered, every check on untrusted links, markup in the data shown as plain
+text, safe defaults and warnings in the form, nothing written to browser storage or the console, the QR code read back from simulated phone photos (tilted,
 blurred, noisy) and its printed size, long inputs on all three print templates, editing only with the NFC link,
 and that the browser makes no request to any other server.
 

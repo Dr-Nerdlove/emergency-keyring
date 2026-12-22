@@ -106,7 +106,7 @@ export interface Profile {
   stand: string;
 }
 
-// ---- limits (bytes of UTF-8) ----
+// ---- limits: text lengths in characters, payload in bytes ----
 export const LIMITS = {
   shortText: 120,
   phone: 40,
