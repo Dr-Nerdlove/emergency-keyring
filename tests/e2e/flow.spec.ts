@@ -223,7 +223,6 @@ test('clear messages for damaged links, switched-off JavaScript and the start pa
   await expect(page.getByRole('heading', { name: 'Link beschädigt' })).toBeVisible();
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Anhänger erstellen' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Hilfe/ })).toHaveCount(1);
   await expect(page.getByText('Testversion – nur erfundene Daten eingeben')).toBeVisible();
   for (const p of ['/', '/erstellen.html', '/hilfe.html', '/impressum.html']) {
     await page.goto(p);
@@ -377,4 +376,28 @@ test('a jump mark in the address is not mistaken for a tag link', async ({ page 
   await page.goto('/#x'); // leave the page, so that the next address is loaded anew
   await page.goto('/erstellen.html#NABC');
   await expect(page.locator('#edit-link')).toHaveValue(/#NABC$/);
+});
+
+test('the help link is once in the header of every page, but not in the paramedic view', async ({ page, context }) => {
+  watchRequests(context);
+  for (const p of ['/', '/erstellen.html', '/impressum.html', '/hilfe.html']) {
+    await page.goto(p);
+    await expect(page.locator('main h1').first()).toBeVisible();
+    const links = page.locator('a[href*="hilfe.html"]:visible');
+    await expect(links).toHaveCount(p === '/hilfe.html' ? 0 : 1);
+    if (p !== '/hilfe.html') await expect(page.locator('.site-header a[href*="hilfe.html"]')).toBeVisible();
+  }
+  const { link } = await createExample(page);
+  // While filling in the form, the help opens in a new tab, so nothing typed gets lost.
+  const [help] = await Promise.all([context.waitForEvent('page'), page.getByRole('link', { name: 'Hilfe' }).click()]);
+  await expect(help.getByRole('heading', { name: 'Hilfe', exact: true })).toBeVisible();
+  await expect(page.locator('#f-name')).toHaveValue('Erika Beispiel (erfunden)');
+
+  const view = await context.newPage();
+  await view.goto(link);
+  await expect(view.locator('.person-name')).toBeVisible();
+  await expect(view.locator('a[href*="hilfe.html"]:visible')).toHaveCount(0);
+  await view.locator('#end-view').click();
+  await expect(view.locator('#help-link')).toBeVisible();
+  await expect(view.locator('#end-view')).toBeHidden();
 });

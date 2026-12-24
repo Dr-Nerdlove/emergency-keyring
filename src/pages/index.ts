@@ -11,6 +11,13 @@ import { browserSupported, errorBox, oldBrowserBox } from './common';
 const intro = byId('intro');
 const view = byId('view');
 const endButton = byId<HTMLButtonElement>('end-view');
+const helpLink = byId('help-link');
+
+/** The header shows "Ansicht beenden" while a tag is open (nothing else to distract), otherwise the help. */
+function tagOpen(open: boolean): void {
+  endButton.hidden = !open;
+  helpLink.hidden = open;
+}
 
 let current: { rec: ParsedRecord; secret: Items | null } | null = null;
 
@@ -100,7 +107,7 @@ function renderCurrent(): void {
 function endView(): void {
   current = null;
   clear(view);
-  endButton.hidden = true;
+  tagOpen(false);
   // Replace the current history entry so the data is not kept in this entry of the browser history.
   history.replaceState(null, '', location.pathname + location.search);
   intro.hidden = true;
@@ -120,7 +127,7 @@ function route(): void {
   if (!location.hash || location.hash === '#') {
     clear(view);
     intro.hidden = false;
-    endButton.hidden = true;
+    tagOpen(false);
     return;
   }
   intro.hidden = true;
@@ -132,7 +139,7 @@ function route(): void {
   try {
     rec = parseLinkFragment(location.hash);
   } catch (err) {
-    endButton.hidden = false;
+    tagOpen(true);
     show(
       errorBox(
         'Link beschädigt',
@@ -144,7 +151,7 @@ function route(): void {
     return;
   }
   if (!rec) return;
-  endButton.hidden = false;
+  tagOpen(true);
   current = { rec, secret: rec.hasSecretItems ? null : {} };
   renderCurrent();
 }
