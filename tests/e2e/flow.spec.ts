@@ -223,7 +223,6 @@ test('clear messages for damaged links, switched-off JavaScript and the start pa
   await expect(page.getByRole('heading', { name: 'Link beschädigt' })).toBeVisible();
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Anhänger erstellen' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Hilfe/ })).toHaveCount(1);
   await expect(page.getByText('Testversion – nur erfundene Daten eingeben')).toBeVisible();
   for (const p of ['/', '/erstellen.html', '/hilfe.html', '/impressum.html']) {
     await page.goto(p);
@@ -377,4 +376,62 @@ test('a jump mark in the address is not mistaken for a tag link', async ({ page 
   await page.goto('/#x'); // leave the page, so that the next address is loaded anew
   await page.goto('/erstellen.html#NABC');
   await expect(page.locator('#edit-link')).toHaveValue(/#NABC$/);
+});
+
+test('the help link is once in the header of every page, but not in the paramedic view', async ({ page, context }) => {
+  watchRequests(context);
+  for (const p of ['/', '/erstellen.html', '/impressum.html', '/hilfe.html']) {
+    await page.goto(p);
+    await expect(page.locator('main h1').first()).toBeVisible();
+    const links = page.locator('a[href*="hilfe.html"]:visible');
+    await expect(links).toHaveCount(p === '/hilfe.html' ? 0 : 1);
+    if (p !== '/hilfe.html') await expect(page.locator('.site-header a[href*="hilfe.html"]')).toBeVisible();
+  }
+  const { link } = await createExample(page);
+  const view = await context.newPage();
+  await view.goto(link);
+  await expect(view.locator('.person-name')).toBeVisible();
+  await expect(view.locator('a[href*="hilfe.html"]:visible')).toHaveCount(0);
+  await view.locator('#end-view').click();
+  await expect(view.locator('#help-link')).toBeVisible();
+  await expect(view.locator('#end-view')).toBeHidden();
+});
+
+test('the form shows the help in a window that closes without losing any input', async ({ page, context }) => {
+  watchRequests(context);
+  await page.goto('/hilfe.html');
+  const text = (s: string) => page.locator(s).evaluate((el) => Array.from(el.querySelectorAll('section'), (x) => x.textContent!.replace(/\s+/g, ' ')).join(''));
+  const onPage = await text('main');
+  expect(onPage).toContain('Freigabelink');
+
+  await page.goto('/');
+  await page.goto('/erstellen.html');
+  await page.locator('#f-name').fill('Erika Beispiel (erfunden)');
+  const dialog = page.getByRole('dialog', { name: 'Hilfe' });
+  const url = page.url();
+  const close: [string, () => Promise<unknown>][] = [
+    ['button', () => dialog.getByRole('button', { name: 'Schließen' }).click()],
+    ['Escape key', () => page.keyboard.press('Escape')],
+    ['click next to the window', () => page.mouse.click(3, 300)],
+    ['back button', () => page.goBack()],
+  ];
+  for (const [how, action] of close) {
+    await expect(dialog, how).toBeHidden();
+    await page.locator('#help-link').click();
+    await expect(dialog, how).toBeVisible();
+    // The same help as on the help page; its table of contents scrolls inside the window.
+    expect(await text('#help-body')).toBe(onPage);
+    await expect(dialog.locator('#drucken')).not.toBeInViewport();
+    await dialog.getByRole('link', { name: 'Richtig drucken' }).click();
+    await expect(dialog.locator('#drucken h2')).toBeInViewport();
+    await action();
+    await expect(dialog, how).toBeHidden();
+    await expect(page.locator('#f-name')).toHaveValue('Erika Beispiel (erfunden)');
+    await expect.poll(() => page.evaluate(() => history.state), how).toBeNull();
+    expect(page.url()).toBe(url);
+  }
+  expect(context.pages()).toHaveLength(1);
+  // No history entries are left behind: one step back leads to the page before the form.
+  await page.goBack();
+  expect(new URL(page.url()).pathname).toBe('/');
 });

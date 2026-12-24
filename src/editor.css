@@ -1,7 +1,5 @@
 /* Editor page. */
 
-.header-link { color: var(--on-fill); font-weight: 600; }
-.header-link:hover { color: var(--on-fill); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -94,6 +92,28 @@ fieldset.group > legend h2 { margin: 0 0 0.4rem; }
 .checklist input { width: 1.4rem; height: 1.4rem; flex: none; margin-top: 0.15rem; }
 
 #print-area { display: none; }
+
+/* Help window on top of the form */
+html:has(dialog[open]) { overflow: hidden; }
+.help-dialog {
+  width: min(46rem, calc(100vw - 1.5rem));
+  max-width: none;
+  height: calc(100dvh - 3rem);
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+.help-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+.help-window { display: flex; flex-direction: column; height: 100%; }
+.help-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 1rem; background: var(--fill); color: var(--on-fill);
+}
+.help-bar h2 { margin: 0; }
+.help-body { overflow-y: auto; overscroll-behavior: contain; padding: 1rem; flex: 1; }
 
 @media print {
   @page { size: A4 portrait; margin: 10mm; }

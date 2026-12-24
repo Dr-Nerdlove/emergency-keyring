@@ -63,6 +63,11 @@ for (const scheme of ['light', 'dark'] as const) {
       if (scheme === 'dark') expect(card).toBeLessThan(60);
       else expect(card).toBeGreaterThan(240);
 
+      await page.locator('#help-link').click();
+      await expect(page.locator('#help-dialog')).toBeVisible();
+      expect(await lowContrast(page), 'help window').toEqual([]);
+      await page.locator('#help-close').click();
+
       await page.locator('#edit-panel summary').click();
       await page.getByRole('button', { name: 'Angaben laden' }).click();
       await expect(page.locator('#edit-status')).toHaveClass(/status-error/);

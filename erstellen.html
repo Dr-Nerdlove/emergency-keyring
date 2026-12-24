@@ -19,7 +19,7 @@
       <!--TEST_BANNER-->
       <header class="site-header">
         <a class="brand" href="./">%APP_NAME%</a>
-        <a class="header-link" href="./hilfe.html">Hilfe</a>
+        <a class="header-link" href="./hilfe.html" id="help-link" target="_blank" rel="noopener">Hilfe</a>
       </header>
       <main id="app" class="page page-wide">
         <noscript>
@@ -34,10 +34,20 @@
         <div id="editor-root"></div>
       </main>
       <footer class="site-footer">
-        <a href="./hilfe.html">Hilfe</a>
         <a href="./impressum.html">Impressum und Datenschutz</a>
       </footer>
     </div>
+    <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title">
+      <div class="help-window">
+        <div class="help-bar">
+          <h2 id="help-title">Hilfe</h2>
+          <button type="button" class="button button-small" id="help-close">Schließen</button>
+        </div>
+        <div class="help-body" id="help-body">
+          <!--HELP_CONTENT-->
+        </div>
+      </div>
+    </dialog>
     <div id="print-area" aria-hidden="true"></div>
   </body>
 </html>
