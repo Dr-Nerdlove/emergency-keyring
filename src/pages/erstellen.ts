@@ -26,6 +26,7 @@ import { printContent, sizeReport, type ItemSize } from '../editor/sizes';
 import { PHOTO_DEFAULT, PHOTO_MAX, PHOTO_MIN, TEMPLATE_TITLES, fmt, layoutTemplate, type TemplateId, type TemplateOptions } from '../print/layout';
 import { renderSheet, svgToString } from '../print/svg';
 import { byId, clear, h } from '../ui/dom';
+import { setUpHelpDialog } from '../ui/help-dialog';
 import { renderEmergency } from '../ui/render';
 import { browserSupported, errorBox, oldBrowserBox } from './common';
 
@@ -740,6 +741,7 @@ function wire(): void {
 }
 
 function init(): void {
+  setUpHelpDialog();
   if (!browserSupported()) {
     root.appendChild(oldBrowserBox());
     return;

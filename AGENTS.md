@@ -268,7 +268,9 @@ repository belongs to someone else, these points still apply unless "Project kno
   Playwright element screenshots of SVG groups in print emulation capture the wrong area; tests read QR codes
   from a clipped page screenshot at a wide viewport instead. jsQR is too weak for distorted QR photos; the tests
   use ZXing (`zxing-wasm`) for that.
-- **Help page wording:** the menu names for Google Drive and Proton Drive in `hilfe.html` were checked against the
+- **Help texts:** only in `src/help-content.html`; `vite.config.ts` puts them into `hilfe.html` and into the help window
+  of `erstellen.html` (a window, because leaving the form would lose the input: nothing is stored).
+- **Help page wording:** the menu names for Google Drive and Proton Drive in `src/help-content.html` were checked against the
   official German help pages in December 2026. Check them there again before changing them, never from memory
   (the environment must allow `support.google.com` and `proton.me`), and update the date shown on the page.
 - **Limits of the environment:** cloud sessions cannot push tags, cannot open repository settings (GitHub

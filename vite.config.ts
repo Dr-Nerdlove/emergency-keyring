@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { APP_NAME, TEST_BANNER_TEXT, TEST_MODE } from './src/config.ts';
@@ -30,7 +31,8 @@ function pagePlaceholders(isBuild: boolean): Plugin {
       // The dev server injects styles with JavaScript, which a strict policy would block; the policy is
       // therefore only added to the built pages (which the browser tests use).
       const csp = isBuild ? `<meta http-equiv="Content-Security-Policy" content="${CSP}">` : '';
-      return html.replaceAll('%APP_NAME%', esc(APP_NAME)).replace('<!--TEST_BANNER-->', banner).replace('<!--CSP-->', csp);
+      const help = readFileSync(resolve(import.meta.dirname, 'src/help-content.html'), 'utf8').replace(/^<!--.*?-->\n/, '');
+      return html.replace('<!--HELP_CONTENT-->', () => help).replaceAll('%APP_NAME%', esc(APP_NAME)).replace('<!--TEST_BANNER-->', banner).replace('<!--CSP-->', csp);
     },
   };
 }
